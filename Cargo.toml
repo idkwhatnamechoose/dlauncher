@@ -5,9 +5,9 @@ edition = "2021"
 description = "Beautiful Minecraft Launcher"
 
 [dependencies]
-egui = "0.33"
-egui_extras = "0.33"
-eframe = { version = "0.33", features = ["default_fonts", "wgpu"] }
+egui = "0.27"
+egui_extras = "0.27"
+eframe = { version = "0.27", features = ["default_fonts", "wgpu"] }
 
 [profile.release]
 strip = true
