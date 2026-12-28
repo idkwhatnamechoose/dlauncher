@@ -4,9 +4,6 @@ version = "1.0.0"
 edition = "2021"
 description = "Beautiful Minecraft Launcher"
 
-[dependencies]
-serde = { version = "1.0", features = ["derive"] }
-
 [profile.release]
 strip = true
 lto = true
