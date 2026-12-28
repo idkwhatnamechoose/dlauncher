@@ -49,17 +49,19 @@ jobs:
       - name: Build Release
         run: cargo build --release --verbose
 
-      - name: List release files (Linux)
+      - name: Find release files (Linux)
         if: matrix.os == 'ubuntu-latest'
-        run: ls -la target/release/
+        run: find target/release -type f -name "*dllauncher*" -o -name "dllauncher*" 2>/dev/null || echo "No files found"
 
-      - name: List release files (Windows)
+      - name: Find release files (Windows)
         if: matrix.os == 'windows-latest'
-        run: dir target/release/
+        run: |
+          dir /s /b target\release\*dllauncher* 2>nul || echo "No files found"
+          dir target/release/ 2>nul || echo "Directory not found"
 
-      - name: List release files (macOS)
+      - name: Find release files (macOS)
         if: matrix.os == 'macos-latest'
-        run: ls -la target/release/
+        run: find target/release -type f -name "*dllauncher*" -o -name "dllauncher*" 2>/dev/null || echo "No files found"
 
       - name: Upload artifact (Windows)
         if: matrix.os == 'windows-latest'
