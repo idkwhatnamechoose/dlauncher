@@ -51,17 +51,15 @@ jobs:
 
       - name: Find release files (Linux)
         if: matrix.os == 'ubuntu-latest'
-        run: find target/release -type f -name "*dllauncher*" -o -name "dllauncher*" 2>/dev/null || echo "No files found"
+        run: find target/release -maxdepth 1 -type f 2>/dev/null | head -20 || echo "No files found"
 
       - name: Find release files (Windows)
         if: matrix.os == 'windows-latest'
-        run: |
-          dir /s /b target\release\*dllauncher* 2>nul || echo "No files found"
-          dir target/release/ 2>nul || echo "Directory not found"
+        run: ls -la target/release/ 2>&1 || dir target\release 2>&1 || echo "No files found"
 
       - name: Find release files (macOS)
         if: matrix.os == 'macos-latest'
-        run: find target/release -type f -name "*dllauncher*" -o -name "dllauncher*" 2>/dev/null || echo "No files found"
+        run: find target/release -maxdepth 1 -type f 2>/dev/null | head -20 || echo "No files found"
 
       - name: Upload artifact (Windows)
         if: matrix.os == 'windows-latest'
