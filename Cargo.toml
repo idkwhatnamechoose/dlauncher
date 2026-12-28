@@ -4,14 +4,8 @@ version = "1.0.0"
 edition = "2021"
 description = "Beautiful Minecraft Launcher"
 
-[dependencies]
-egui = "0.27"
-egui_extras = "0.27"
-eframe = { version = "0.27", features = ["default_fonts"] }
-
 [profile.release]
 strip = true
 lto = true
 opt-level = "z"
 codegen-units = 1
-panic = "abort"
