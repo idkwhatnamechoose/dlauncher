@@ -11,7 +11,7 @@ impl eframe::App for MyApp {
         egui::CentralPanel::default().show(ctx, |ui| {
             ui.heading("🎮 DLAuncher");
             ui.add_space(20.0);
-            ui.label("Минимальный тест egui 0.27");
+            ui.label("Тест egui 0.21");
             ui.add_space(10.0);
             
             if ui.button("Инкрементировать", egui::vec2(150.0, 40.0)).clicked() {
