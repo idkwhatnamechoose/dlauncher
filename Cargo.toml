@@ -5,7 +5,8 @@ edition = "2021"
 description = "Beautiful Minecraft Launcher"
 
 [dependencies]
-log = "0.4"
+egui = "0.27"
+eframe = "0.27"
 
 [profile.release]
 strip = true
