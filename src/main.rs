@@ -1,42 +1,18 @@
-use slint::{ComponentHandle, SharedString, Window};
+use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct AppData {
-    counter: i32,
-}
-
-slint! {
-    export component MainWindow {
-        in property <int> counter;
-        
-        VerticalLayout {
-            Text {
-                text: "🎮 DLAuncher";
-                font-size: 24px;
-            }
-            
-            Text {
-                text: "Тест Slint 1.0";
-                font-size: 16px;
-            }
-            
-            Button {
-                text: "Инкрементировать";
-                clicked => {
-                    counter += 1;
-                }
-            }
-            
-            Text {
-                text: counter;
-            }
-        }
-    }
+#[derive(Debug, Serialize, Deserialize)]
+struct Profile {
+    name: String,
+    version: String,
 }
 
 fn main() {
-    let window = MainWindow::new();
-    window.set_counter(0);
-    window.show();
-    slint::run_event_loop();
+    let profile = Profile {
+        name: "DLauncher".to_string(),
+        version: "1.0.0".to_string(),
+    };
+    
+    let json = serde_json::to_string_pretty(&profile).unwrap();
+    println!("{}", json);
+    println!("\nSerde works!");
 }
