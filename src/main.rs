@@ -588,11 +588,13 @@ impl DLauncher {
     }
 
     fn draw_local_login_ui(&mut self, ui: &mut Ui) {
-        ui.group(egui::Group::new("local_login").header(
-            RichText::new("Локальная игра")
-                .size(20.0)
-                .color(MC_CREAM),
-        ));
+        ui.group(|ui| {
+            ui.label(
+                RichText::new("Локальная игра")
+                    .size(20.0)
+                    .color(MC_CREAM),
+            );
+        });
 
         ui.spacing_mut().indent(20.0);
 
@@ -758,11 +760,13 @@ impl DLauncher {
             Theme::Light => Color32::from_rgb(250, 250, 248),
         };
 
-        ui.group(egui::Group::new("profile_card").header(
-            RichText::new(format!("👤 {}", profile.name))
-                .size(20.0)
-                .color(MC_GOLD),
-        ));
+        ui.group(|ui| {
+            ui.label(
+                RichText::new(format!("👤 {}", profile.name))
+                    .size(20.0)
+                    .color(MC_GOLD),
+            );
+        });
 
         ui.spacing_mut().indent(15.0);
 
