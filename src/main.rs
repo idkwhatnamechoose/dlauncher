@@ -660,10 +660,8 @@ impl DLauncher {
 
             // Ссылка для авторизации
             ui.add(
-                egui::Hyperlink::from_raw_url(
-                    egui::url::Url::parse(&self.microsoft_auth_url).unwrap_or_default(),
-                )
-                .with_text("Перейти на страницу авторизации Microsoft"),
+                egui::Hyperlink::new(&self.microsoft_auth_url)
+                    .with_text("Перейти на страницу авторизации Microsoft"),
             );
 
             ui.add_space(15.0);
