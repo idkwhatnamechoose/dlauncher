@@ -175,7 +175,7 @@ impl eframe::App for DLauncher {
     fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         ctx.request_repaint();
 
-        egui::CentralArea::default().show(ctx, |ui| {
+        egui::CentralPanel::default().show(ctx, |ui| {
             if self.running_process.is_some() {
                 self.draw_running_ui(ui);
             } else {
