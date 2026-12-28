@@ -1,25 +1,15 @@
 //! DLAUNCHER - Красивый лаунчер для Minecraft
 //! Написан на Rust с использованием egui для графического интерфейса
 
-use aes_gcm::{
-    aead::{Aead, KeyInit},
-    Aes256Gcm, Nonce,
-};
-use base64::{engine::general_purpose::STANDARD as BASE64, Engine};
+use base64::Engine;
 use chrono::{DateTime, Utc};
 use eframe::egui;
 use egui::{Color32, Key, RichText, TextureHandle, Ui, Vec2, ViewportBuilder};
-use egui_themed_buffer::{ColorFormat, ThemedBuffer};
 use log::{error, info, warn};
-use rand::Rng;
 use serde::{Deserialize, Serialize};
-use sha2::{Digest, Sha256};
-use sha1::Sha1;
-use std::collections::{BTreeMap, HashMap, HashSet};
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::PathBuf;
-use std::sync::Arc;
-use std::sync::Mutex;
 use uuid::Uuid;
 
 // ============================================================================
