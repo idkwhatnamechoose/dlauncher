@@ -1,34 +1,42 @@
-use eframe::egui;
+use slint::{ComponentHandle, SharedString, Window};
 
-struct MyApp {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct AppData {
     counter: i32,
 }
 
-impl eframe::App for MyApp {
-    fn update(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        ctx.request_repaint();
+slint! {
+    export component MainWindow {
+        in property <int> counter;
         
-        egui::CentralPanel::default().show(ctx, |ui| {
-            ui.heading("🎮 DLAuncher");
-            ui.add_space(20.0);
-            ui.label("Тест egui 0.27 с default features");
-            ui.add_space(10.0);
-            
-            if ui.button("Инкрементировать", egui::vec2(150.0, 40.0)).clicked() {
-                self.counter += 1;
+        VerticalLayout {
+            Text {
+                text: "🎮 DLAuncher";
+                font-size: 24px;
             }
             
-            ui.label(format!("Счётчик: {}", self.counter));
-        });
+            Text {
+                text: "Тест Slint 1.0";
+                font-size: 16px;
+            }
+            
+            Button {
+                text: "Инкрементировать";
+                clicked => {
+                    counter += 1;
+                }
+            }
+            
+            Text {
+                text: counter;
+            }
+        }
     }
 }
 
 fn main() {
-    let native_options = eframe::NativeOptions::default();
-    eframe::run_native(
-        "DLauncher",
-        native_options,
-        Box::new(|_cc| Box::new(MyApp { counter: 0 })),
-    )
-    .unwrap();
+    let window = MainWindow::new();
+    window.set_counter(0);
+    window.show();
+    slint::run_event_loop();
 }
