@@ -35,55 +35,18 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libwayland-dev libx11-dev libasound2-dev libudev-dev libgl1-mesa-dev libxkbcommon-dev
 
-      - name: Cache Cargo
+      - name: Cache Cargo registry and git
         uses: actions/cache@v4
         with:
           path: |
             ~/.cargo/registry
             ~/.cargo/git
-            target
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-
 
       - name: Build Release
         run: cargo build --release
-
-      - name: Verify binary exists (Linux)
-        if: matrix.os == 'ubuntu-latest'
-        run: |
-          if [ -f target/release/dllauncher ]; then
-            echo "Binary exists: target/release/dllauncher"
-            ls -la target/release/dllauncher
-          else
-            echo "Binary NOT found!"
-            ls -la target/release/
-            exit 1
-          fi
-
-      - name: Verify binary exists (Windows)
-        if: matrix.os == 'windows-latest'
-        run: |
-          if exist target\release\dllauncher.exe (
-            echo "Binary exists: target/release/dllauncher.exe"
-            dir target\release\dllauncher.exe
-          ) else (
-            echo "Binary NOT found!"
-            dir target\release
-            exit 1
-          )
-
-      - name: Verify binary exists (macOS)
-        if: matrix.os == 'macos-latest'
-        run: |
-          if [ -f target/release/dllauncher ]; then
-            echo "Binary exists: target/release/dllauncher"
-            ls -la target/release/dllauncher
-          else
-            echo "Binary NOT found!"
-            ls -la target/release/
-            exit 1
-          fi
 
       - name: Upload artifact (Windows)
         if: matrix.os == 'windows-latest'
