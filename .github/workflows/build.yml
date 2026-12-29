@@ -48,32 +48,26 @@ jobs:
       - name: Build Release
         run: cargo build --release
 
-      - name: Upload artifacts (Windows)
+      - name: Upload artifact (Windows)
         if: matrix.os == 'windows-latest'
         uses: actions/upload-artifact@v4
         with:
           name: dlauncher-windows
-          path: |
-            target/release/dllauncher.exe
-            target/release/*.pdb
+          path: target/release/dllauncher.exe
           retention-days: 30
 
-      - name: Upload artifacts (Linux)
+      - name: Upload artifact (Linux)
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v4
         with:
           name: dlauncher-linux
-          path: |
-            target/release/dllauncher
-            target/release/*.so
+          path: target/release/
           retention-days: 30
 
-      - name: Upload artifacts (macOS)
+      - name: Upload artifact (macOS)
         if: matrix.os == 'macos-latest'
         uses: actions/upload-artifact@v4
         with:
           name: dlauncher-macos
-          path: |
-            target/release/dllauncher
-            target/release/*.dylib
+          path: target/release/
           retention-days: 30
